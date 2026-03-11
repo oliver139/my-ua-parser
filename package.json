@@ -1,6 +1,8 @@
 {
   "name": "my-ua-parser",
   "version": "2.0.4",
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
   "author": "Matteo Collina <hello@matteocollina.com>",
   "description": "Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent data. Supports browser & node.js environment",
   "keywords": [
@@ -148,31 +150,38 @@
     "Yun Young-jin <yupmin@yupmin-office-macmini.local>",
     "Zach Bjornson <zbbjornson@gmail.com>"
   ],
-  "main": "ua-parser.js",
-  "files": [
-    "ua-parser.js",
-    "ua-parser.d.ts"
-  ],
   "scripts": {
-    "test": "jshint ua-parser.js && mocha -R nyan test/test.js && tsd",
-    "test-ci": "jshint ua-parser.js && mocha -R spec test/test.js && tsd"
+    "build": "tsdown",
+    "prepack": "npm run build",
+    "release": "bumpp",
+    "test": "vitest run --typecheck",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
   },
   "devDependencies": {
-    "@babel/parser": "7.15.8",
-    "@babel/traverse": "7.15.4",
-    "jshint": "~2.12.0",
-    "mocha": "~8.2.0",
-    "safe-regex": "^2.1.1",
-    "uglify-js": "~3.12.0",
-    "tsd": "^0.31.0"
+    "@types/node": "^25.4.0",
+    "@vitest/coverage-v8": "^4.0.18",
+    "bumpp": "^10.4.1",
+    "tsdown": "^0.21.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mcollina/my-ua-parser.git"
   },
   "license": "MIT",
+  "main": "./dist/index.mjs",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
   "engines": {
-    "node": "*"
+    "node": ">=20.19.0"
   },
   "bugs": "https://github.com/mcollina/my-ua-parser/issues",
   "dependencies": {}
